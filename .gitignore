@@ -1,0 +1,13 @@
+venv/
+Dataset/
+__pycache__/
+*.py[cod]
+.env
+Backend/uploads/*
+!Backend/uploads/.gitkeep
+Backend/predictions.db
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+Backend/app_backup.py

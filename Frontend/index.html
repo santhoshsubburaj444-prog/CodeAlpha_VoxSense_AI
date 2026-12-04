@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VoxSense AI | Speech Emotion Recognition</title>
+
+    <link rel="stylesheet" href="stle.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-wave-square"></i>
+            </div>
+            <div>
+                <h2>VoxSense<span> AI</span></h2>
+                <small>VOICE INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#uploadSection" class="nav-link">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Upload Audio</span>
+            </a>
+
+            <a href="#filesSection" class="nav-link">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>My Files</span>
+            </a>
+
+            <a href="#historySection" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Analysis History</span>
+            </a>
+
+            <a href="#statisticsSection" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Statistics</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <div class="system-card-top">
+                    <span class="status-dot"></span>
+                    <span>System Monitor</span>
+                </div>
+                <p id="sidebarStatus">Checking connection...</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <i class="fa-solid fa-microchip"></i>
+                <span>Powered by Deep Learning</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h2>Dashboard Overview</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    <span id="systemStatus">Checking...</span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">AI</div>
+                    <div>
+                        <strong>AI Workspace</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+                <span class="welcome-tag">
+                    <i class="fa-solid fa-sparkles"></i>
+                    AI POWERED PLATFORM
+                </span>
+
+                <h1>Understand Emotions<br>Beyond Words.</h1>
+
+                <p>
+                    Transform human voice into meaningful emotional insights
+                    using intelligent speech emotion recognition.
+                </p>
+
+                <a href="#uploadSection" class="welcome-button">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Start Analysis
+                </a>
+            </div>
+
+            <div class="wave-art">
+                <div class="wave-circle">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                </div>
+
+                <div class="wave-bars">
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid" id="statisticsSection">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-file-audio"></i>
+                </div>
+                <div class="stat-info">
+                    <p>Total Uploads</p>
+                    <h2 id="totalUploads">0</h2>
+                    <small>Audio files stored</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon cyan">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="stat-info">
+                    <p>Successful Analyses</p>
+                    <h2 id="completedAnalyses">0</h2>
+                    <small>Completed predictions</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pink">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="stat-info">
+                    <p>Predictions Made</p>
+                    <h2 id="predictionCount">0</h2>
+                    <small>Emotion detections</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <div class="stat-info">
+                    <p>Average Confidence</p>
+                    <h2 id="averageConfidence">--</h2>
+                    <small>Across predictions</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- UPLOAD AUDIO -->
+        <section class="content-panel upload-panel" id="uploadSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">GET STARTED</span>
+                    <h2>Upload Your Audio</h2>
+                    <p>Choose WAV or MP3 audio files for emotion detection.</p>
+                </div>
+
+                <div class="heading-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+            </div>
+
+            <div class="upload-area">
+                <div class="upload-icon">
+                    <i class="fa-solid fa-file-audio"></i>
+                </div>
+
+                <h3>Drop your audio files here</h3>
+                <p>Or select files from your computer</p>
+
+                <input
+                    type="file"
+                    id="audioFiles"
+                    accept=".wav,.mp3,audio/wav,audio/mpeg"
+                    multiple
+                >
+
+                <button id="uploadBtn" type="button">
+                    <i class="fa-solid fa-upload"></i>
+                    Upload Files
+                </button>
+
+                <small>Supported formats: WAV and MP3</small>
+            </div>
+
+        </section>
+
+
+        <!-- PREDICTION AND ACTIVITY -->
+        <section class="middle-grid">
+
+            <!-- ANALYSIS -->
+            <div class="content-panel analysis-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">AI PROCESSING</span>
+                        <h2>Analyze Emotion</h2>
+                        <p>Select an uploaded audio file to begin.</p>
+                    </div>
+                    <i class="fa-solid fa-brain panel-heading-icon"></i>
+                </div>
+
+                <label for="fileSelect">Select audio file</label>
+
+                <select id="fileSelect">
+                    <option value="">Select an audio file</option>
+                </select>
+
+                <button id="analyzeBtn" onclick="analyzeEmotion()">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Analyze Emotion
+                </button>
+
+                <div class="result-box" id="resultBox">
+
+                    <div class="result-title">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Prediction Result
+                    </div>
+
+                    <p id="resultFile">File: --</p>
+                    <p id="emotion">Emotion: --</p>
+                    <p id="confidence">Confidence: --</p>
+                    <p id="status">Status: Waiting for analysis</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+            <div class="content-panel activity-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">LATEST UPDATES</span>
+                        <h2>Recent Activity</h2>
+                        <p>Your latest audio analysis records.</p>
+                    </div>
+
+                    <i class="fa-solid fa-bolt panel-heading-icon"></i>
+                </div>
+
+                <div id="recentActivity" class="recent-activity">
+                    <div class="empty-activity">
+                        <i class="fa-solid fa-clock"></i>
+                        <p>No recent activity yet.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPLOADED FILES -->
+        <section class="content-panel" id="filesSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR LIBRARY</span>
+                    <h2>Uploaded Audio Files</h2>
+                    <p>Manage and analyze your saved audio files.</p>
+                </div>
+
+                <i class="fa-solid fa-folder-open panel-heading-icon"></i>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Audio File</th>
+                            <th>Format</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="uploadedFiles">
+                        <tr>
+                            <td colspan="4">No files uploaded yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+        <section class="content-panel" id="historySection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR RECORDS</span>
+                    <h2>Analysis History</h2>
+                    <p>Review your previous emotion predictions.</p>
+                </div>
+
+                <i class="fa-solid fa-clock-rotate-left panel-heading-icon"></i>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Audio File</th>
+                            <th>Predicted Emotion</th>
+                            <th>Confidence</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+                        <tr>
+                            <td colspan="4">No analysis history available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <div>
+                <i class="fa-solid fa-wave-square"></i>
+                <strong>VoxSense AI</strong>
+                <span>Speech Emotion Recognition System</span>
+            </div>
+
+            <p>Built with Machine Learning & Deep Learning</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div id="deleteModal" class="modal-overlay">
+    <div class="delete-modal">
+
+        <div class="modal-header">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <h2>Confirm File Deletion</h2>
+            <button id="closeDeleteModal" class="modal-close">&times;</button>
+        </div>
+
+        <p>Are you sure you want to delete this audio file?</p>
+
+        <div class="delete-file-info">
+            <i class="fa-solid fa-file-audio"></i>
+            <div>
+                <strong id="deleteFileName">Audio filename</strong>
+                <small>Uploaded audio file</small>
+            </div>
+        </div>
+
+        <div class="delete-warning">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            This action cannot be undone. The selected audio file will be permanently deleted.
+        </div>
+
+        <div class="modal-actions">
+            <button id="cancelDelete" class="cancel-btn">Cancel</button>
+            <button id="confirmDelete" class="confirm-delete-btn">
+                <i class="fa-solid fa-trash"></i> Delete File
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- UPLOAD CONFIRMATION MODAL -->
+<div id="uploadModal" class="modal-overlay">
+    <div class="delete-modal">
+
+        <div class="modal-header">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <h2>Confirm Audio Upload</h2>
+            <button id="closeUploadModal" class="modal-close">&times;</button>
+        </div>
+
+        <p>Are you ready to upload the selected audio files?</p>
+
+        <div class="delete-file-info">
+            <i class="fa-solid fa-file-audio"></i>
+            <div>
+                <strong id="uploadFileCount">0 files selected</strong>
+                <small>MP3 and WAV audio files</small>
+            </div>
+        </div>
+
+        <div id="uploadFileList"
+             style="color:#D5CBE8; font-size:13px; margin-bottom:15px; max-height:120px; overflow-y:auto;">
+        </div>
+
+        <div class="modal-actions">
+            <button id="cancelUpload" class="cancel-btn">Cancel</button>
+            <button id="confirmUpload" class="confirm-delete-btn">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Confirm Upload
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<script src="scrip.js"></script>
+
+</body>
+</html>
